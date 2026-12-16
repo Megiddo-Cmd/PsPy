@@ -1,0 +1,42 @@
+%NAME%
+liblzma
+
+%VERSION%
+5.2.10-4
+
+%BASE%
+liblzma
+
+%DESC%
+LZMA provides a general-purpose data-compression library
+
+%URL%
+https://github.com/tukaani-project/xz/
+
+%ARCH%
+any
+
+%BUILDDATE%
+1796322821
+
+%INSTALLDATE%
+1796324460
+
+%PACKAGER%
+Unknown Packager
+
+%SIZE%
+437378
+
+%GROUPS%
+psp-libraries
+
+%LICENSE%
+public domain
+
+%VALIDATION%
+sha256
+
+%XDATA%
+pkgtype=pkg
+

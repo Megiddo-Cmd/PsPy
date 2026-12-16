@@ -1,0 +1,47 @@
+%NAME%
+freetype2
+
+%VERSION%
+2.11.0-10
+
+%BASE%
+freetype2
+
+%DESC%
+A freely available software library to render fonts
+
+%URL%
+https://www.freetype.org/
+
+%ARCH%
+any
+
+%BUILDDATE%
+1796322555
+
+%INSTALLDATE%
+1796324460
+
+%PACKAGER%
+Unknown Packager
+
+%SIZE%
+1834219
+
+%GROUPS%
+psp-libraries
+
+%LICENSE%
+FTL OR GPL-2.0-or-later
+
+%VALIDATION%
+sha256
+
+%DEPENDS%
+zlib
+bzip2
+libpng
+
+%XDATA%
+pkgtype=pkg
+
