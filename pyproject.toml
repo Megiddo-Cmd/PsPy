@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pspy"
+version = "0.1.0"
+description = "A small Python API for PSP development"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Megiddo-Cmd"}]
+
+[tool.setuptools.packages.find]
+include = ["pspy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
