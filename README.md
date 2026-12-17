@@ -74,3 +74,40 @@ sdk.fixup_imports("build/EBOOT.ELF")
 도구에 실행 권한이 없으면 래퍼가 현재 사용자 권한으로 실행 비트를 보정합니다.
 
 현재 구현 범위는 API 골격, 이미지 참조·변환, 입력 상태, 명령 버퍼, 파일 해시 기반 빌드 캐시, ABI 버튼 상수, 제한된 AST 프런트엔드, 최소 MIPS 모듈 스텁, PSP SDK CLI 래퍼입니다. PSP 실기기 그래픽·입력·오디오 연결과 완전한 `EBOOT.PBP` 자동 생성 파이프라인은 다음 단계입니다.
+
+## 기본 GUI 앱
+
+`pspy.gui`는 별도 창 없이 기존 명령 버퍼로 렌더링되는 기본 GUI 툴킷입니다. 나중에 PSP 네이티브 렌더러를 연결해도 앱 코드와 위젯 코드는 유지할 수 있습니다.
+
+```python
+import pspy as p
+
+app = p.App("Settings")
+panel = app.add(p.Panel(direction="vertical"))
+panel.add(p.Label("User settings"))
+name = panel.add(p.TextInput(placeholder="Name"))
+updates = panel.add(p.CheckBox("Enable updates", checked=True))
+volume = panel.add(p.Slider(0, 100, 70))
+panel.add(p.Button("Save", on_click=lambda button: print(name.value)))
+
+app.run(frames=1)  # 실제 앱에서는 frames를 생략
+```
+
+제공 위젯은 `Window`, `Panel`, `Label`, `Button`, `CheckBox`, `Slider`, `TextInput`입니다. `Tab`으로 포커스를 이동하고, `pointer_down`/`pointer_up` 이벤트로 버튼과 입력 필드를 조작할 수 있습니다.
+
+```python
+window = p.Window("About PsPy", width=400, height=180)
+window.add(p.Label("Python-powered PSP development"))
+app.add(window)
+```
+
+테스트나 다른 입력 백엔드에서는 이벤트를 직접 넣을 수 있습니다.
+
+```python
+app.post(p.Event("pointer_down", x=20, y=80))
+app.post(p.Event("pointer_up", x=20, y=80))
+app.post(p.Event("text_input", text="Junho"))
+app.post(p.button_event("tab"))
+```
+
+현재 GUI는 480x272 PSP 화면을 기본 크기로 사용하며, 명령 버퍼 기반이라 PC에서 위젯 상태와 렌더링 명령을 테스트할 수 있습니다. 실제 PSP 버튼 스캔과 화면 출력은 네이티브 백엔드 연결 단계가 남아 있습니다.
